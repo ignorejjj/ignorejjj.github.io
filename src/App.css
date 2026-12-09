@@ -1,249 +1,41 @@
-.app {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 56px 20px 40px;
-}
+/* Layout, type and colors follow https://rulinshao.github.io/ (December 2026). */
+button { font: inherit; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.skip-link { position: fixed; top: -70px; left: 20px; z-index: 200; padding: 8px 16px; background: var(--bg-card); }
+.skip-link:focus { top: 8px; }
+.section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
+.view-all { padding: 8px 0 8px 12px; border: 0; background: none; color: var(--text-muted); font-size: 12px; cursor: pointer; white-space: nowrap; }
+.view-all:hover { color: var(--accent); }
+.collapsible-section { padding-top: 25px; padding-bottom: 25px; }
+.collapsible-section summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; cursor: pointer; list-style: none; min-height: 44px; }
+.collapsible-section summary::-webkit-details-marker { display: none; }
+.collapsible-section .section-title { margin-bottom: 0; }
+.collapse-indicator { width: 8px; height: 8px; border-right: 1.5px solid var(--text-muted); border-bottom: 1.5px solid var(--text-muted); transform: rotate(45deg); margin-right: 5px; transition: transform .2s; }
+details[open] .collapse-indicator { transform: rotate(225deg); }
+.section-content { padding-top: 28px; }
+/* Content in closed details must remain visible when reopened after scroll observation. */
+.collapsible-section .anim { opacity: 1; transform: none; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.project-description { font-size: 14px; line-height: 1.75; color: var(--text-secondary); }
+.design-credit { margin-top: 8px; font-size: 11px; }
+#kirby-wrap { border: none; background: none; padding: 0; }
+#kirby-shadow { display: block; }
+.pub-info { min-width: 0; }
+.pub-title { overflow-wrap: anywhere; }
+@media (max-width: 480px) { .nav-inner { padding: 0 16px; } .nav-links { gap: 12px; } .nav-logo { font-size: 17px; } #kirby-wrap { bottom: 16px; right: 16px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
 
-/* ===== Hero ===== */
-.hero {
-  text-align: center;
-  margin-bottom: 40px;
-  max-width: 760px;
-  animation: heroIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hero-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  padding: 6px 14px;
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-  background: var(--bg-primary);
-  box-shadow: var(--shadow-sm);
-  margin-bottom: 24px;
-}
-
-.hero-kicker-prompt { color: var(--accent-green); }
-.hero-kicker-sep { color: var(--text-muted); }
-.hero-kicker-cmd { color: var(--text-primary); }
-
-.hero-name {
-  font-family: var(--font-serif);
-  font-size: clamp(46px, 7.5vw, 74px);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.02;
-  color: var(--text-primary);
-}
-
-.hero-name-cn {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: 0.5em;
-  letter-spacing: 0;
-  color: var(--text-muted);
-  vertical-align: middle;
-  margin-left: 10px;
-}
-
-.hero-role {
-  margin-top: 20px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--accent-cyan);
-  letter-spacing: 0.02em;
-}
-
-.hero-tagline {
-  margin: 18px auto 0;
-  max-width: 560px;
-  font-size: 17px;
-  line-height: 1.72;
-  color: var(--text-secondary);
-}
-
-.hero-tagline .hl {
-  color: var(--text-primary);
-  font-weight: 600;
-  background: linear-gradient(180deg, transparent 60%, rgba(176, 113, 88, 0.20) 60%);
-}
-
-.hero-stats {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 32px;
-}
-
-.hero-stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 112px;
-  padding: 16px 20px;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius);
-  background: var(--bg-primary);
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.hero-stat:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-md);
-}
-
-.hero-stat-num {
-  font-family: var(--font-serif);
-  font-size: 28px;
-  font-weight: 600;
-  color: var(--accent-cyan);
-  line-height: 1;
-}
-
-.hero-stat-label {
-  margin-top: 8px;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-}
-
-@keyframes heroIn {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.app-main {
-  width: 100%;
-  max-width: 1000px;
-  flex: 1;
-}
-
-.terminal-body {
-  padding: 34px 36px;
-  min-height: 400px;
-}
-
-.app-footer {
-  margin-top: 48px;
-  text-align: center;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.8;
-  padding: 20px;
-}
-
-.footer-prompt {
-  color: var(--accent-green);
-}
-
-.footer-output {
-  color: var(--text-muted);
-  opacity: 0.6;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes blink {
-
-  0%,
-  50% {
-    opacity: 1;
-  }
-
-  51%,
-  100% {
-    opacity: 0;
-  }
-}
-
-.blink-cursor {
-  animation: blink 1s infinite;
-  color: var(--accent-green);
-  margin-left: 2px;
-}
-
+/* Keep every section and card on the same reference-site content grid. */
+.nav-inner, .hero, .section, .divider, footer { width: 100%; }
+.hero-inner, .section-heading, .news-fade, .news-list, .pub-list, .pub-card,
+.collapsible-section details, .collapsible-section summary, .section-content { width: 100%; }
+.pub-list, .pub-card, .news-list { min-width: 0; }
 @media (max-width: 768px) {
-  .app {
-    padding: 20px 12px;
-  }
-
-  .ascii-art {
-    font-size: 9px;
-  }
-
-  .terminal-body {
-    padding: 16px;
-  }
+  .nav-inner, .hero, .section, .divider, footer { padding-left: 20px; padding-right: 20px; }
 }
+/* Center each research figure against the full height of its paper card. */
+#research .pub-image { align-self: center; }
 
-@media (max-width: 480px) {
-  .ascii-art {
-    font-size: 7px;
-  }
-}
-
-/* Konami Code Easter Egg */
-.konami-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(246, 243, 236, 0.92);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 10000;
-  animation: konami-in 0.3s ease;
-  pointer-events: none;
-}
-
-.konami-text {
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--accent-cyan);
-  text-align: center;
-  line-height: 1.6;
-  animation: konami-bounce 0.5s ease infinite alternate;
-  text-shadow: 0 2px 20px rgba(176, 113, 88, 0.30);
-}
-
-@keyframes konami-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes konami-bounce {
-  from {
-    transform: scale(1);
-  }
-
-  to {
-    transform: scale(1.05);
-  }
-}
+/* Accommodate confirmed day-level news dates without shifting the text column. */
+.news-date { min-width: 84px; }
+@media (max-width: 768px) { .news-date { min-width: unset; } }
