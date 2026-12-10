@@ -15,6 +15,15 @@ export interface Publication {
 // Verified against Google Scholar on 2026-12-09; duplicate publication versions merged.
 export const publications: Publication[] = [
   {
+    "title": "Scaling Trajectory Evolution for Long-Horizon Search Agents",
+    "authors": "Jiajie Jin*, Shihong Yi*, ZhuoHui Sheng, Binze Hu, Yujia Chen, Xinyu Yang, Guanting Dong, Yuyang Hu, Xiaoxi Li, Senjie Jin, Tao Gui, Qi Zhang, Yutao Zhu, Zhicheng Dou",
+    "venue": "Arxiv 2026",
+    "year": 2026,
+    "image": "/research/grft.png",
+    "authorPosition": 1,
+    "paperUrl": "https://arxiv.org/abs/2612.14636"
+  },
+  {
     "title": "CoworkOS: Scaling Agent Coworkers for Real-world Automation",
     "authors": "Jiajie Jin, Guanting Dong, Chengjun Pan, Xin Deng, Zhuohui Sheng, Guoqiang Wang, Tao Gui, Yutao Zhu, Yujia Chen, Shihong Yi, Binze Hu, Zhixiong Yang, Zhichao Sun, Rui Wang, Han Han, Mingyu Ma, Junhao Huang, Xiaotao Wang, Huicheng Jiang, Yuyang Hu, Xinyu Yang, Wanghan Xu, Yajie Yang, Zhecan Wang, Honglin Guo, Xiaoyu Xing, Xiaoqian Zhang, Yulun Zhu, Xiaoxi Li, Jiahang Lin, Shaofan Liu, Shihan Dou, Zhiheng Xi, Qi Zhang, Yu-Gang Jiang, See-Kiong Ng, Yang Zhang, Tat-Seng Chua, Ji-Rong Wen, Zhicheng Dou",
     "venue": "Arxiv 2026",

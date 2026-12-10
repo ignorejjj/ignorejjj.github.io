@@ -6,6 +6,10 @@ export interface NewsItem {
 // Dates and event selection confirmed by Jiajie Jin on 2026-12-09.
 export const news: NewsItem[] = [
   {
+    date: '2026.12.09',
+    content: ['Introducing ', { text: 'G-RFT', href: 'https://arxiv.org/abs/2612.14636' }, ' for long-horizon search agents. It reuses cross-trajectory evidence to guide selective continuation, producing more correct trajectories at comparable synthesis cost.'],
+  },
+  {
     date: '2026.12',
     content: ['Introducing ', { text: 'FlashRSI', href: 'https://arxiv.org/abs/2611.40408' }, ', a recursive self-improvement framework for long-horizon agents. It turns failures at the agent\'s error frontier into targeted training signals.'],
   },
