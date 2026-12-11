@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; connect-src https://feed-pulse.com; style-src 'unsafe-inline'">
+  <title>Visitor map</title>
+  <style>
+/* Visitor map adapted from namespace-eri.github.io; Natural Earth map data. */
+    :root {
+      color-scheme: light dark;
+      --surface: #f9fafb;
+      --line: #e5e7eb;
+      --ink: #111827;
+      --muted: #4b5563;
+      --pin: #257dba;
+      --pin-hover: #1a6699;
+      --pin-halo: #257dba26;
+    }
+    :root[data-theme="dark"] {
+ --surface:#18182a; --line:#ffffff10; --ink:#e2e8f0; --muted:#94a3b8; --pin:#818cf8; --pin-hover:#a5b4fc; --pin-halo:#818cf835;
+}
+@media (prefers-color-scheme: dark) {
+      :root {
+        --surface: #1f2937;
+        --line: #374151;
+        --ink: #f3f4f6;
+        --muted: #d1d5db;
+        --pin: #4a9fcf;
+        --pin-hover: #80bde1;
+        --pin-halo: #4a9fcf35;
+      }
+      .world img { filter: brightness(1.22); }
+    }
+    :root[data-theme="light"] { --surface:#faf9f6; --line:#00000012; --ink:#1a1a2e; --muted:#4a4a5e; --pin:#4a9eca; --pin-hover:#2d7ba8; --pin-halo:#4a9eca26; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); font: 11px/1.4 system-ui, sans-serif; }
+    main {
+      max-width: 420px;
+      min-height: 164px;
+      margin-inline: auto;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+    header, footer { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    h1 { margin: 0; font: 26px/1.1 Georgia, serif; letter-spacing: -.025em; }
+    header span { color: var(--muted); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+    .world { position: relative; margin: 9px 0 7px; isolation: isolate; }
+    .world img { display: block; width: 100%; height: auto; }
+    #markers { position: absolute; inset: 0; }
+    .marker {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+    }
+    .marker::before {
+      content: '';
+      width: var(--dot-size);
+      height: var(--dot-size);
+      border: 1px solid var(--surface);
+      border-radius: 50%;
+      background: var(--pin);
+      box-shadow: 0 0 0 2px var(--pin-halo);
+    }
+    .marker:focus-visible, a:focus-visible { outline: 2px solid var(--pin); outline-offset: 2px; }
+    .marker:hover::before { background: var(--pin-hover); }
+    .stats { display: flex; gap: 48px; border-top: 1px solid var(--line); padding-top: 12px; margin: 15px 0 14px; }
+    .stats strong { display: block; font: 32px/1.2 Georgia, serif; color: var(--ink); }
+    .stats span { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); }
+    footer { color: var(--muted); font-size: 11px; }
+    footer a { color: inherit; text-decoration: none; white-space: nowrap; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>Visitors</h1><span title="Since tracking began">All time</span></header>
+    <div class="world" role="group" aria-label="World map of visitor origins since tracking began">
+      <!-- Land silhouettes from Natural Earth, 1:110m. Longitude ±180°, latitude 60°S to 84°N. -->
+      <img src="visitor-map-land.webp" alt="" width="720" height="288">
+      <div id="markers"></div>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div><strong id="visit-count">—</strong><span>Total visits</span></div>
+      <div><strong id="region-count">—</strong><span>Regions</span></div>
+    </div>
+    <footer>
+      <span id="summary" aria-live="polite">Since tracking began</span>
+      <a href="https://feed-pulse.com/free-visitor-globe-widget" target="_blank" rel="noopener noreferrer">via FeedPulse</a>
+    </footer>
+  </main>
+  <!-- Country and territory label coordinates from Natural Earth, 1:50m. -->
+  <script type="application/json" id="region-centers">{
+      "AD":[42.548,1.539], "AE":[23.466,54.547], "AF":[34.164,66.497], "AG":[17.076,-61.807], "AI":[18.243,-63.026],
+      "AL":[40.655,20.114], "AM":[40.459,44.801], "AO":[-12.183,17.984], "AR":[-33.501,-64.173], "AS":[-14.327,-170.747],
+      "AT":[47.519,14.131], "AU":[-24.13,134.05], "AW":[12.517,-69.973], "AX":[60.156,19.87], "AZ":[40.402,47.211],
+      "BA":[43.792,17.67], "BB":[13.164,-59.569], "BD":[24.215,89.685], "BE":[50.833,4.368], "BF":[12.673,-1.364],
+      "BG":[42.509,25.157], "BH":[26.056,50.555], "BI":[-3.333,29.917], "BJ":[10.325,2.352], "BL":[17.902,-62.833],
+      "BM":[32.297,-64.764], "BN":[4.448,114.552], "BO":[-16.666,-64.593], "BQ":[17.544,-63.133], "BR":[-12.099,-49.559],
+      "BS":[26.402,-77.147], "BT":[27.537,90.04], "BW":[-22.103,24.179], "BY":[53.822,28.418], "BZ":[17.202,-88.713],
+      "CA":[60.324,-101.911], "CC":[-12.16,96.83], "CD":[-1.858,23.459], "CF":[6.99,20.907], "CG":[0.142,15.9],
+      "CH":[46.719,7.464], "CI":[7.491,-5.569], "CK":[-21.216,-159.786], "CL":[-38.152,-72.319], "CM":[4.585,12.473],
+      "CN":[32.498,106.337], "CO":[3.373,-73.174], "CR":[10.065,-84.078], "CU":[21.334,-77.976], "CV":[15.075,-23.639],
+      "CW":[12.145,-68.921], "CX":[-10.491,105.673], "CY":[34.913,33.084], "CZ":[49.882,15.378], "DE":[50.962,9.678],
+      "DJ":[11.976,42.499], "DK":[55.967,9.018], "DM":[15.459,-61.345], "DO":[19.104,-70.654], "DZ":[27.397,2.808],
+      "EC":[-1.259,-78.188], "EE":[58.725,25.867], "EG":[26.186,29.446], "EH":[23.968,-12.63], "ER":[15.787,38.286],
+      "ES":[40.091,-3.465], "ET":[8.033,39.089], "FI":[63.252,27.276], "FJ":[-17.826,177.975], "FK":[-51.609,-58.739],
+      "FM":[6.888,158.234], "FO":[62.186,-7.058], "FR":[46.696,2.552], "GA":[-0.438,11.836], "GB":[52.61,-1.402],
+      "GD":[12.113,-61.68], "GE":[41.87,43.736], "GF":[3.999,-53.068], "GG":[49.464,-2.562], "GH":[7.718,-1.037],
+      "GL":[74.319,-39.335], "GM":[13.642,-14.998], "GN":[10.619,-10.016], "GP":[16.299,-61.434], "GQ":[2.333,8.99],
+      "GR":[39.493,21.726], "GS":[-55.683,-31.063], "GT":[14.982,-90.497], "GU":[13.354,144.704], "GW":[12.164,-14.524],
+      "GY":[5.124,-58.943], "HK":[22.449,114.098], "HM":[-53.103,73.505], "HN":[14.795,-86.888], "HR":[45.806,16.372],
+      "HT":[19.264,-72.224], "HU":[47.087,19.448], "ID":[-0.954,101.893], "IE":[53.079,-7.799], "IL":[30.911,34.848],
+      "IM":[54.221,-4.53], "IN":[22.687,79.358], "IO":[-6.191,71.348], "IQ":[33.094,43.262], "IR":[32.166,54.931],
+      "IS":[64.779,-18.674], "IT":[44.732,11.077], "JE":[49.221,-2.09], "JM":[18.137,-77.319], "JO":[30.805,36.376],
+      "JP":[36.143,138.442], "KE":[0.549,37.908], "KG":[41.669,74.533], "KH":[12.648,104.505], "KI":[1.82,-157.385],
+      "KM":[-11.728,43.318], "KN":[17.337,-62.758], "KP":[39.885,126.445], "KR":[36.385,128.13], "KW":[29.414,47.314],
+      "KY":[19.32,-81.241], "KZ":[49.054,68.686], "LA":[19.432,102.534], "LB":[34.133,35.993], "LC":[13.892,-60.98],
+      "LI":[47.111,9.559], "LK":[7.581,80.705], "LR":[6.447,-9.46], "LS":[-29.48,28.247], "LT":[55.104,24.09],
+      "LU":[49.734,6.078], "LV":[57.067,25.459], "LY":[26.639,18.011], "MA":[31.651,-7.187], "MC":[43.74,7.398],
+      "MD":[47.435,28.488], "ME":[42.803,19.144], "MF":[18.081,-63.049], "MG":[-18.628,46.704], "MH":[7.083,171.194],
+      "MK":[41.558,21.556], "ML":[18.693,-2.038], "MM":[21.574,95.804], "MN":[45.997,104.15], "MO":[22.13,113.556],
+      "MP":[15.188,145.734], "MQ":[14.712,-61.056], "MR":[19.587,-9.74], "MS":[16.737,-62.188], "MT":[35.893,14.433],
+      "MU":[-20.3,57.566], "MV":[4.174,73.508], "MW":[-13.387,33.608], "MX":[23.92,-102.289], "MY":[2.529,113.837],
+      "MZ":[-13.943,37.838], "NA":[-20.575,17.108], "NC":[-21.065,165.084], "NE":[17.446,9.504], "NF":[-29.033,167.955],
+      "NG":[9.44,7.503], "NI":[12.671,-85.069], "NL":[52.422,5.611], "NO":[61.357,9.68], "NP":[28.298,83.64],
+      "NR":[-0.52,166.933], "NU":[-19.046,-169.863], "NZ":[-39.759,172.787], "OM":[22.12,57.337], "PA":[8.722,-80.352],
+      "PE":[-12.977,-72.9], "PF":[-17.628,-149.462], "PG":[-5.695,143.91], "PH":[11.198,122.465], "PK":[29.328,68.546],
+      "PL":[51.99,19.49], "PM":[47.04,-56.332], "PN":[-24.365,-128.318], "PR":[18.235,-66.481], "PS":[31.306,34.281],
+      "PT":[39.607,-8.272], "PW":[7.518,134.58], "PY":[-21.675,-60.146], "QA":[25.237,51.144], "RE":[-21.113,55.536],
+      "RO":[45.733,24.973], "RS":[43.85,21.422], "RU":[58.249,44.686], "RW":[-1.897,30.104], "SA":[23.807,44.7],
+      "SB":[-8.03,159.17], "SC":[-4.677,55.48], "SD":[16.331,29.261], "SE":[65.859,19.017], "SG":[1.367,103.817],
+      "SH":[-15.95,-5.713], "SI":[46.061,14.915], "SJ":[78.778,18.081], "SK":[48.734,19.05], "SL":[8.617,-11.764],
+      "SM":[43.934,12.441], "SN":[15.138,-14.779], "SO":[3.569,45.192], "SR":[4.144,-55.911], "SS":[7.23,30.39],
+      "ST":[0.971,7.021], "SV":[13.685,-88.89], "SX":[18.041,-63.07], "SY":[35.007,38.278], "SZ":[-26.534,31.467],
+      "TC":[21.817,-71.753], "TD":[15.143,18.645], "TF":[-49.304,69.122], "TG":[8.807,1.058], "TH":[15.46,101.073],
+      "TJ":[38.2,72.587], "TK":[-8.562,-172.486], "TL":[-8.804,125.855], "TM":[39.855,58.677], "TN":[33.687,9.008],
+      "TO":[-21.21,-175.163], "TR":[39.345,34.508], "TT":[10.999,-60.918], "TV":[-8.514,179.21], "TW":[23.652,120.868],
+      "TZ":[-6.052,34.959], "UA":[49.725,32.141], "UG":[1.973,32.949], "US":[39.538,-97.483], "UY":[-32.961,-55.967],
+      "UZ":[41.694,64.005], "VA":[41.903,12.453], "VC":[13.088,-61.336], "VE":[7.182,-64.599], "VG":[18.427,-64.637],
+      "VI":[17.747,-64.779], "VN":[21.715,105.387], "VU":[-15.372,166.909], "WF":[-14.286,-178.137], "WS":[-13.639,-172.438],
+      "XK":[42.594,20.861], "YE":[15.328,45.874], "YT":[-12.775,45.151], "ZA":[-29.709,23.666], "ZM":[-14.661,26.395],
+      "ZW":[-18.912,29.925]
+    }</script>
+  <script>
+    document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || 'light';
+    const service = 'https://feed-pulse.com';
+    const site = 'f23a058a-4339-4e62-ac80-53d144a2b211';
+    const hostname = 'ignorejjj.github.io';
+    const markers = document.getElementById('markers');
+    const summary = document.getElementById('summary');
+    const centers = JSON.parse(document.getElementById('region-centers').textContent);
+
+    async function recordVisit() {
+      if (location.protocol !== 'https:' || location.hostname !== hostname) return;
+
+      await fetch(`${service}/api/track/${site}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'omit',
+        signal: AbortSignal.timeout(3500),
+        body: JSON.stringify({
+          host: hostname,
+          landing_page: '/',
+          title: 'Jiajie Jin’s Homepage',
+          referrer: 'direct',
+          session_id: crypto.randomUUID(),
+        }),
+      });
+    }
+
+    function renderVisits(data) {
+      const countries = data.countries.filter(country =>
+        Number.isSafeInteger(country.count) && country.count > 0 && Array.isArray(centers[country.country_code])
+      );
+      const visits = data.all_time;
+      const count = countries.length;
+      summary.textContent = 'Since tracking began';
+      document.getElementById('visit-count').textContent = visits.toLocaleString('en-US');
+      document.getElementById('region-count').textContent = count.toLocaleString('en-US');
+
+      markers.replaceChildren(...countries.map(({ country_code, country_name, count }) => {
+        const [lat, lng] = centers[country_code];
+        const label = `${country_name || country_code} · ${count} ${count === 1 ? 'visit' : 'visits'}`;
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'marker';
+        dot.title = label;
+        dot.setAttribute('aria-label', label);
+        dot.style.left = `${Math.min(99, Math.max(1, (lng + 180) / 360 * 100))}%`;
+        dot.style.top = `${Math.min(99, Math.max(1, (84 - lat) / 144 * 100))}%`;
+        dot.style.setProperty('--dot-size', `${Math.min(12, 6 + Math.log2(count))}px`);
+        dot.addEventListener('focus', () => { summary.textContent = label; });
+        dot.addEventListener('click', () => { summary.textContent = label; });
+        dot.addEventListener('blur', () => { summary.textContent = 'Since tracking began'; });
+        return dot;
+      }));
+    }
+
+    async function refreshMap() {
+      try {
+        const response = await fetch(`${service}/api/widget/flags/${site}?include_bots=0`, {
+          credentials: 'omit',
+          signal: AbortSignal.timeout(8000),
+        });
+        if (!response.ok) throw new Error('Visitor data unavailable');
+        const data = await response.json();
+        if (!Array.isArray(data.countries) || !Number.isSafeInteger(data.all_time)) throw new Error('Invalid visitor data');
+        renderVisits(data);
+      } catch {
+        summary.textContent = 'Stats unavailable';
+      }
+      setTimeout(refreshMap, 60000);
+    }
+
+    recordVisit().catch(() => {}).then(refreshMap);
+  </script>
+</body>
+</html>

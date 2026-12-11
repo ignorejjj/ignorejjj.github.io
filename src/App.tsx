@@ -63,6 +63,9 @@ export default function App() {
       <Section collapsible id="education" title="Education"><div className="pub-list">{experiences.map(x => <article className="pub-card anim" key={x.period}><div className="pub-info"><h3 className="pub-title">{x.institution}</h3><p className="project-description">{x.role}</p><p className="pub-authors">{x.department} · {x.period}</p>{x.advisor && <p className="pub-authors">Advisor: <a href={x.advisorUrl}>{x.advisor}</a></p>}</div></article>)}</div></Section>
       <Section collapsible id="awards" title="Awards"><div className="pub-list">{awards.map(x => <article className="pub-card anim" key={x.title}><div className="pub-info"><h3 className="pub-title">{x.title}</h3><div className="pub-meta"><span className="venue-badge venue-award">{x.date}</span></div></div></article>)}</div></Section>
     </main>
+    <aside className="visitors" aria-label="Visitor statistics">
+      <iframe src={`/visitor-map.html?theme=${theme}`} title="Map of all-time visitor origins" width="420" height="350" referrerPolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" />
+    </aside>
     <footer><p>© {new Date().getFullYear()} Jiajie Jin · <a href={`mailto:${aboutData.email}`}>{aboutData.email}</a></p><p className="design-credit">Design adapted from <a href="https://rulinshao.github.io/">Rulin Shao</a>.</p></footer>
     <button id="kirby-wrap" aria-label="Say hello to the pixel companion"><span id="kirby-inner"><span id="kirby-bubble" role="status">Hello!</span><canvas id="kirby-canvas" width="16" height="16" aria-hidden="true" /><span id="kirby-shadow" /></span></button>
   </>
