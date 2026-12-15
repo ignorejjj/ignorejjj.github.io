@@ -24,7 +24,7 @@ export const internships: Internship[] = [
   {
     company: 'Shanghai AI Laboratory',
     team: 'Foundation LLM Team',
-    topic: 'Search capability lead for Atria-Dawn / Intern-S2.1 post-training; complex search task and trajectory synthesis, reinforcement learning, and long-horizon agent harnesses',
+    topic: 'Core contributor to Atria Dawn and Sage S2.1 Flash, leading search and harness development; search task and trajectory synthesis, reinforcement learning, and long-horizon agent harness engineering',
     period: 'Jul. 2026 - Present',
     mentor: 'Tao Gui',
   },
@@ -45,6 +45,7 @@ export const internships: Internship[] = [
 ]
 
 export const awards: Award[] = [
+  { title: 'Fundamental Research Project for PhD Students, NSFC (国家自然科学基金青年学生基础研究项目-博士生)', date: '2026' },
   { title: 'CAST Young Science and Technology Talent Cultivation Program', date: '2026' },
   { title: 'CIE-Tencent Ph.D. Research Incentive Program (Hunyuan Large Model Track)', date: '2026' },
   { title: 'ACL SAC Highlight Paper Award (FinSight)', date: '2026' },

@@ -36,10 +36,6 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 /* Center each research figure against the full height of its paper card. */
 #research .pub-image { align-self: center; }
 
-/* Accommodate confirmed day-level news dates without shifting the text column. */
-.news-date { min-width: 84px; }
-@media (max-width: 768px) { .news-date { min-width: unset; } }
-
 .visitors { max-width: var(--max-w); margin: 24px auto 0; padding: 0 24px; display: flex; justify-content: center; }
 .visitors iframe { display: block; width: 420px; max-width: 100%; height: 350px; border: 0; }
 @media (max-width: 768px) { .visitors { padding-inline: 20px; } }
